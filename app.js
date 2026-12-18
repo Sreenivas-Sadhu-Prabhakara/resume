@@ -61,7 +61,7 @@
   ];
 
   const CREDENTIALS = [
-    { title: "Master in Innovation & Business (MIB)",    org: "Asian Institute of Management · 2026", type: "Postgraduate", icon: "globe" },
+    { title: "Master in Innovation & Business (MIB) — Gold Medalist", org: "Asian Institute of Management · 2026", type: "Postgraduate", icon: "globe" },
     { title: "Business Analytics — Executive Programme", org: "IISc Bangalore",                       type: "Executive Ed.", icon: "chart" },
     { title: "Professional Cloud Architect — Certified", org: "Google Cloud",                         type: "Certification", icon: "cloud" },
     { title: "Apigee — Certified API Engineer",          org: "Google Cloud",                         type: "Certification", icon: "api" },
@@ -75,6 +75,8 @@
     { name: "VaxLink",  market: "Philippines", code: "PH", color: C.violet, role: "Co-founder &amp; Head of Engineering", what: "Workplace-vaccination platform for employers", how: "Go microservices, Cloud SQL, Firebase auth", tag: "Live · GCP" },
     { name: "BurnZone", market: "India",       code: "IN", color: C.cyan,   what: "Gym-management SaaS — member and admin apps", how: "Backend, member web and admin web in production", tag: "Live · burnzone.in" },
     { name: "Kriya",    market: "Global",      code: "AI", color: C.gold,   what: "Self-improving agentic SDLC orchestrator", how: "Runs my own builds — specs, agents, gates", tag: "AI-native engineering" },
+    { name: "Open MSME", market: "India · Philippines", code: "OSS", color: C.cyan, role: "Creator &amp; maintainer", what: "Open-source framework of 500 tools for small businesses across 16 sectors", how: "279 built so far, each with its own public repo and explainer site", tag: "Open source · 279 tools" },
+    { name: "GitHub portfolio", market: "Global", code: "OSS", color: C.sky, role: "1,000+ public repositories", what: "Banking reference builds: BIAN service domains, UK Open Banking, Islamic banking", how: "Plus Apigee courses and tooling, and every Open MSME tool", tag: "github.com/Sreenivas-Sadhu-Prabhakara" },
   ];
 
   const LANGUAGES = ["English", "French", "Spanish", "Hindi", "Kannada", "Telugu", "Tamil"];
