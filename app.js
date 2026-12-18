@@ -1,7 +1,7 @@
 /* ============================================================
    Sreenivas Sadhu Prabhakara — interactive data resume
-   All employers & client institutions are described by
-   sector / industry / role only — no organisation names.
+   Employers & institutes are named; client banks are described
+   by sector + market only — never named.
    ============================================================ */
 (function () {
   "use strict";
@@ -12,13 +12,13 @@
   /* ---------------- DATA ---------------- */
 
   const NUMBERS = [
-    { value: 18, suffix: "", label: "Years experience" },
-    { value: 9,  suffix: "+", label: "Tier-1 banks as API owner" },
-    { value: 4,  suffix: "", label: "Global markets" },
-    { value: 13, suffix: "", label: "Years overseas" },
-    { value: 30, suffix: "", label: "GitHub repositories" },
-    { value: 7,  suffix: "", label: "Languages spoken" },
-    { value: 13, suffix: "+", label: "Cloud-partner-referred trainings" },
+    { value: 19,  suffix: "+",  label: "Years in technology" },
+    { value: 300, suffix: "+",  label: "Largest team led" },
+    { prefix: "$", value: 20, suffix: "M+", label: "Technology budget owned" },
+    { value: 1,   suffix: "",   label: "Digital bank launched" },
+    { value: 5,   suffix: "×",  label: "User growth · 1.7M → 8.7M (Philippines)" },
+    { prefix: "<", value: 2, suffix: "s", label: "Response time, down from 18.7s" },
+    { value: 9,   suffix: "+",  label: "Tier-1 banks · API programme owner" },
   ];
 
   const MARKETS = [
@@ -33,38 +33,48 @@
 
   // Most recent first (reverse-chronological)
   const CAREER = [
-    { year: 2024, industry: "Global Technology Consulting",    role: "Senior Director — API CoE & Architecture Head", place: "Bengaluru, India", star: true },
-    { year: 2020, industry: "Digital Engineering Consultancy", role: "Head of Engineering",                           place: "Global" },
-    { year: 2018, industry: "API Platform Product · SaaS",     role: "Principal Architect",                           place: "India" },
-    { year: 2014, industry: "IT Services & Consulting",        role: "API Architect",                                 place: "United States" },
-    { year: 2011, industry: "IT Services & Consulting",        role: "Integration Lead · TIBCO",                      place: "New Jersey, USA" },
-    { year: 2007, industry: "IT Services & Consulting",        role: "Java Developer",                                place: "India" },
+    { year: 2024, industry: "Capgemini",                     role: "Senior Director — API CoE & Architecture Head", place: "Bengaluru, India", star: true },
+    { year: 2020, industry: "SIDGlobal",                     role: "Head of Engineering",                           place: "Global" },
+    { year: 2019, industry: "DigitalAPICraft",               role: "Principal Architect",                           place: "India" },
+    { year: 2018, industry: "Syntel",                        role: "API Architect",                                 place: "India" },
+    { year: 2014, industry: "Cognizant",                     role: "API Architect",                                 place: "United States" },
+    { year: 2011, industry: "Cognizant",                     role: "Integration Lead · TIBCO",                      place: "New Jersey, USA" },
+    { year: 2007, industry: "Cognizant",                     role: "Java Developer",                                place: "India" },
   ];
 
   const SKILLS = [
-    { label: "APIGEE · Open Banking · BIAN",        short: "API & Open Banking",  value: 95 },
-    { label: "Java · Spring Boot · Microservices",  short: "Java · Microservices", value: 88 },
-    { label: "GCP (Certified) · Terraform / IaC",   short: "Cloud · IaC",          value: 85 },
-    { label: "AI Engineering",                      short: "AI Engineering",       value: 78 },
-    { label: "AWS · Cloud Architecture",            short: "Cloud Arch.",          value: 75 },
+    { label: "Technology strategy & bank roadmaps",     short: "Strategy",       value: 92 },
+    { label: "Platform & API architecture (BIAN, Open Banking)", short: "Architecture", value: 95 },
+    { label: "Org building · teams of 300+",            short: "Org building",   value: 88 },
+    { label: "Scale & performance engineering",         short: "Scale",          value: 90 },
+    { label: "Cloud · GCP (certified) / AWS / IaC",     short: "Cloud",          value: 85 },
+    { label: "AI-native engineering",                   short: "AI-native",      value: 82 },
   ];
 
   const PROGRAMMES = [
-    { sector: "Universal Bank",               market: "Philippines", code: "PH", color: C.violet, role: "Head of API Engineering",   programme: "API platform setup & full legacy migration", tag: "Platform · Migration" },
+    { sector: "Universal Bank",               market: "Philippines", code: "PH", color: C.violet, role: "Head of API Engineering",   programme: "API platform, legacy migration & scale-out — 1.7M → 8.7M users; response times 18.7s → <2s", tag: "Platform · Scale" },
     { sector: "Private-Sector Retail Bank",   market: "India",       code: "IN", color: C.cyan,   role: "Head of API Engineering",   programme: "API platform setup & full legacy migration", tag: "Platform · Migration" },
-    { sector: "Digital-Native Bank",          market: "Singapore",   code: "SG", color: C.gold,   role: "Overall API Programme Lead", programme: "End-to-end digital-bank API delivery",       tag: "Digital Bank" },
-    { sector: "Private-Sector Universal Bank", market: "India",      code: "IN", color: C.cyan,   role: "API Programme Principal",   programme: "API patterns & governance framework",        tag: "Governance" },
+    { sector: "Digital-Native Bank",          market: "Singapore",   code: "SG", color: C.gold,   role: "Overall API Programme Lead", programme: "Launched a digital-native bank — end-to-end API delivery", tag: "Bank launch" },
+    { sector: "Private-Sector Universal Bank", market: "India",      code: "IN", color: C.cyan,   role: "API Programme Principal",   programme: "Technology roadmap, API patterns & governance framework", tag: "Roadmap · Governance" },
     { sector: "Securities & Brokerage",       market: "India",       code: "IN", color: C.cyan,   role: "API Principal · Lead Cloud", programme: "API programme + public-cloud landing zone",  tag: "Cloud · Landing Zone" },
     { sector: "Global Card & Payments Network", market: "USA",       code: "US", color: C.sky,    role: "Enterprise Architect",      programme: "Global client-acquisition API platform",     tag: "Enterprise" },
   ];
 
   const CREDENTIALS = [
-    { title: "Professional Cloud Architect — Certified", org: "Leading public-cloud platform",  type: "Certification",      icon: "cloud" },
-    { title: "API Management Platform — Certified Engineer", org: "Enterprise API gateway",      type: "Certification",      icon: "api" },
-    { title: "Business Analytics — Executive Programme", org: "Premier Indian science institute", type: "Executive Ed.",     icon: "chart" },
-    { title: "Master of International Business — ongoing", org: "International business school",   type: "Postgraduate",       icon: "globe" },
-    { title: "ITIL V3 · ISTQB · Java SE · API Gateway",  org: "Industry frameworks & vendors",   type: "Professional",       icon: "badge" },
-    { title: "B.E. Electronics & Communication",         org: "State technical university · 2007", type: "Degree",           icon: "cap" },
+    { title: "Master in Innovation & Business (MIB)",    org: "Asian Institute of Management · 2026", type: "Postgraduate", icon: "globe" },
+    { title: "Business Analytics — Executive Programme", org: "IISc Bangalore",                       type: "Executive Ed.", icon: "chart" },
+    { title: "Professional Cloud Architect — Certified", org: "Google Cloud",                         type: "Certification", icon: "cloud" },
+    { title: "Apigee — Certified API Engineer",          org: "Google Cloud",                         type: "Certification", icon: "api" },
+    { title: "ITIL V3 · ISTQB · SCJP 1.4 · Axway",       org: "Industry frameworks & vendors",        type: "Professional",  icon: "badge" },
+    { title: "B.E. Electronics & Communication",         org: "VTU · 2007",                           type: "Degree",        icon: "cap" },
+  ];
+
+  // Ventures; role defaults to Co-founder & CTO
+  const VENTURES = [
+    { name: "Apolaki",  market: "Philippines", code: "PH", color: C.violet, what: "Solar marketplace connecting homeowners with certified installers", how: "Multi-service platform on GCP with in-country data residency", tag: "Live · app.apolaki.ai" },
+    { name: "VaxLink",  market: "Philippines", code: "PH", color: C.violet, role: "Co-founder &amp; Head of Engineering", what: "Workplace-vaccination platform for employers", how: "Go microservices, Cloud SQL, Firebase auth", tag: "Live · GCP" },
+    { name: "BurnZone", market: "India",       code: "IN", color: C.cyan,   what: "Gym-management SaaS — member and admin apps", how: "Backend, member web and admin web in production", tag: "Live · burnzone.in" },
+    { name: "Kriya",    market: "Global",      code: "AI", color: C.gold,   what: "Self-improving agentic SDLC orchestrator", how: "Runs my own builds — specs, agents, gates", tag: "AI-native engineering" },
   ];
 
   const LANGUAGES = ["English", "French", "Spanish", "Hindi", "Kannada", "Telugu", "Tamil"];
@@ -74,12 +84,12 @@
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
   const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-  function countUp(node, target, suffix, dur = 1600) {
-    if (REDUCED) { node.textContent = target + suffix; return; }
+  function countUp(node, target, suffix, dur = 1600, prefix = "") {
+    if (REDUCED) { node.textContent = prefix + target + suffix; return; }
     const start = performance.now();
     function tick(now) {
       const p = Math.min(1, (now - start) / dur);
-      node.textContent = Math.round(easeOutCubic(p) * target) + suffix;
+      node.textContent = prefix + Math.round(easeOutCubic(p) * target) + suffix;
       if (p < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
@@ -149,7 +159,7 @@
     const wrap = $("#numbers");
     NUMBERS.forEach((n) => {
       const s = el("div", "stat");
-      s.innerHTML = `<div class="stat__num"><span data-count="${n.value}" data-suffix="${n.suffix}">0</span></div>
+      s.innerHTML = `<div class="stat__num"><span data-count="${n.value}" data-prefix="${n.prefix || ""}" data-suffix="${n.suffix}">0</span></div>
                      <div class="stat__label">${n.label}</div>`;
       wrap.appendChild(s);
     });
@@ -159,7 +169,8 @@
     document.querySelectorAll("[data-count]").forEach((node) => {
       const target = +node.getAttribute("data-count");
       const suffix = node.getAttribute("data-suffix") || "";
-      onView(node, () => countUp(node, target, suffix), 0.6);
+      const prefix = node.getAttribute("data-prefix") || "";
+      onView(node, () => countUp(node, target, suffix, 1600, prefix), 0.6);
     });
   }
 
@@ -451,6 +462,52 @@
     document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
   }
 
+  function renderVentures() {
+    const grid = $("#ventures-grid");
+    VENTURES.forEach((v, i) => {
+      const card = el("div", "card");
+      card.style.setProperty("--bx", i);
+      card.innerHTML = `
+        <div class="card__top">
+          <div class="card__inst">${v.name}</div>
+          <span class="card__flag"><i style="background:${v.color}"></i>${v.code}</span>
+        </div>
+        <div class="card__role">${v.role || "Co-founder &amp; CTO"}</div>
+        <div class="card__prog">${v.what}. ${v.how}.</div>
+        <span class="card__tag">${v.tag}</span>`;
+      grid.appendChild(card);
+      onView(card, () => setTimeout(() => card.classList.add("is-in"), (i % 3) * 90), 0.15);
+    });
+  }
+
+  /* ---------------- parallax ---------------- */
+  // Uses the CSS `translate` property so it composes with reveal/hover `transform`s.
+  function setupParallax() {
+    if (REDUCED) return;
+    const root = document.documentElement;
+    const items = [
+      [".hero__dial", 0.14], [".hero__intro", -0.05], [".section__head", 0.08],
+      [".expertise__radar", 0.1], [".map-canvas", 0.04], [".timeline", -0.04],
+    ].flatMap(([sel, k]) => [...document.querySelectorAll(sel)].map((n) => ({ n, k, t: 0 })));
+    let queued = false;
+    function update() {
+      queued = false;
+      const vh = innerHeight, max = root.scrollHeight - vh;
+      root.style.setProperty("--p", max > 0 ? (scrollY / max).toFixed(4) : 0);
+      items.forEach((it) => {
+        // subtract the offset already applied, so it never feeds back into itself
+        const r = it.n.getBoundingClientRect(), top = r.top - it.t;
+        if (top + r.height < -vh || top > 2 * vh) return;
+        it.t = (top + r.height / 2 - vh / 2) * it.k;
+        it.n.style.translate = `0 ${it.t.toFixed(1)}px`;
+      });
+    }
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    update();
+  }
+
   /* ---------------- init ---------------- */
   function init() {
     const y = $("#year"); if (y) y.textContent = "2026";
@@ -459,9 +516,11 @@
     renderSkills();
     renderMap();
     renderProgrammes();
+    renderVentures();
     renderCredentials();
     renderLanguages();
     setupCounters();
+    setupParallax();
     setupDial();
     setupNav();
     mountBackground();

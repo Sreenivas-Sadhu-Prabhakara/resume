@@ -1,18 +1,19 @@
 # Sreenivas Sadhu Prabhakara — Interactive Data Résumé
 
-An interactive, data-visualisation résumé for a **Senior Director — API Centre of Excellence & Architecture Head** with 18 years across IT services and global technology consulting, delivering banking API platforms across four global markets.
+An interactive, data-visualisation résumé for a **fintech technology executive**: launched a digital bank, built API infrastructure for 9+ banks, led teams of 300+ and $20M+ budgets across four global markets.
 
 🔗 **Live:** https://sreenivas-sadhu-prabhakara.github.io/resume/
 
 ## Highlights
 
 - **Animated global-reach map** (D3 + Natural Earth) plotting delivery markets with great-circle arcs from a Bengaluru hub.
-- **Interactive career timeline** — 18 years traced node by node.
+- **Interactive career timeline** — 19+ years traced node by node.
 - **Expertise radar** + animated proficiency bars.
 - **Filterable banking-programme cards** by market.
+- **Ventures** built end-to-end and running in production.
 - Animated counters, scroll-spy navigation, an ambient API-mesh canvas background, and a print-friendly fallback.
 
-> All employers and client institutions are described by **sector, industry, and role** only — no organisation names are used.
+> Employers and institutes are named. Client banks are described by **sector and market** only and are never named.
 
 ## Built with
 
